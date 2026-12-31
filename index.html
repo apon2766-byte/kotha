@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Special New Year For Kotha 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--pink:#ff69a6;--deep:#e84393;--light:#fff0f6;
+--rose:#ffd6e7;--text:#873c60;--gold:#ffcf70;
+}
+body{
+font-family:'Hind Siliguri',sans-serif;
+background:linear-gradient(135deg,#fff0f6,#ffd6e7,#fff7fa);
+color:var(--text);min-height:100vh;overflow-x:hidden;
+}
+.page{
+display:none;min-height:100vh;width:100%;padding:35px 16px;
+align-items:center;justify-content:center;flex-direction:column;
+text-align:center;position:relative;overflow:hidden;
+}
+.page.active{display:flex;animation:pageIn .8s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+h1,h2{color:var(--deep)}
+.script{font-family:'Pacifico',cursive}
+.title{
+font-size:clamp(30px,7vw,48px);
+text-shadow:0 4px 15px #ff9dc5;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{text-shadow:0 0 25px #ff69a6,0 0 40px #ffb6d5}}
+button{
+border:none;padding:13px 25px;border-radius:50px;
+background:linear-gradient(135deg,#ff69a6,#e84393);
+color:white;font-size:16px;font-family:inherit;font-weight:600;
+cursor:pointer;box-shadow:0 8px 22px #e8439350;
+transition:.3s;margin:8px;
+}
+button:hover{transform:scale(1.06)}
+button:active{transform:scale(.96)}
+.card{
+width:min(100%,540px);background:#ffffffdc;backdrop-filter:blur(12px);
+border:1px solid #ffb6d5;padding:27px 21px;border-radius:25px;
+box-shadow:0 12px 40px #d95c9030;margin:12px auto;
+}
+.subtitle{font-size:17px;margin:15px 0 22px}
+.footer{font-size:13px;color:#bd7392;margin-top:22px}
+.tree{position:relative;width:280px;height:300px;margin:10px auto}
+.trunk{position:absolute;width:18px;height:130px;background:linear-gradient(90deg,#985d6b,#d58a9d);bottom:5px;left:131px;border-radius:15px}
+.branch{position:absolute;width:12px;height:115px;background:#bd778d;border-radius:15px;bottom:105px;left:134px;transform-origin:bottom}
+.b1{transform:rotate(-43deg)}.b2{transform:rotate(43deg)}
+.b3{transform:rotate(-75deg);height:85px}.b4{transform:rotate(75deg);height:85px}
+.tree-heart{position:absolute;font-size:30px;animation:heartbeat 1.5s infinite}
+@keyframes heartbeat{50%{transform:scale(1.2)}}
+.flower{position:absolute;font-size:24px;animation:sway 3s infinite alternate}
+@keyframes sway{to{transform:rotate(12deg)}}
+.petal{position:fixed;top:-30px;pointer-events:none;z-index:10;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+input,textarea{
+width:100%;padding:14px;border:2px solid #ffc1da;border-radius:15px;
+outline:none;font-size:16px;text-align:center;background:#fff8fb;
+color:#b13c72;font-family:inherit;margin:8px 0;
+}
+textarea{min-height:95px;resize:vertical;text-align:left}
+input:focus,textarea:focus{border-color:#e84393}
+.error{color:#e84393;min-height:25px;margin-top:5px}
+.letter{text-align:left;line-height:2;font-size:16px;white-space:pre-wrap}
+.compliment{
+background:linear-gradient(135deg,#fff0f6,#ffe1ed);
+border:1px solid #ffc3da;border-radius:18px;padding:17px;
+margin:12px 0;color:#a13e6c;font-size:16px;
+animation:slideIn .8s ease both;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-25px)}to{opacity:1;transform:translateX(0)}}
+.gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.gift{
+background:#ffe1ed;border:2px solid #ff9fc5;border-radius:18px;
+padding:18px 5px;cursor:pointer;transition:.3s;
+font-size:42px;min-height:120px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;
+}
+.gift:hover{transform:translateY(-8px) rotate(-3deg)}
+.gift small{font-size:12px;color:#a64d76}
+.reveal-box{background:#fff0f6;border-radius:20px;padding:20px;margin-top:15px;min-height:75px;line-height:1.8}
+.scratch{
+background:linear-gradient(135deg,#ff8bb8,#e84393);
+color:white;border-radius:20px;padding:35px 15px;
+font-size:23px;cursor:pointer;margin:20px 0;
+box-shadow:0 8px 25px #e8439340;
+}
+.scratch small{display:block;font-size:13px;margin-top:12px}
+.message{font-size:19px;line-height:1.9;color:#a13e6c;min-height:100px;margin:20px 0}
+.garden{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.garden button{font-size:32px;padding:15px 5px;margin:0;background:#fff0f6;border:1px solid #ffbad3;box-shadow:none}
+.garden button:active{transform:scale(.9)}
+.wish-star{font-size:65px;animation:heartbeat 1.5s infinite;cursor:pointer}
+.ending{font-size:20px;font-weight:600;color:#e84393;line-height:1.9;margin:22px 0;white-space:pre-wrap}
+.sound-btn{position:fixed;right:12px;top:12px;z-index:30;padding:9px 14px;font-size:12px;margin:0}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:15}
+.progress{font-size:12px;color:#bd7392;margin-bottom:15px}
+
+/* ADDED ANIMATED PHOTO STYLES ON LAST PAGE */
+.final-photos{display:flex;flex-direction:column;gap:16px;margin:18px 0}
+.photo-frame{
+width:100%;max-width:360px;margin:0 auto;
+border-radius:20px;overflow:hidden;border:3px solid #ffb6d5;
+box-shadow:0 12px 30px #e8439335;background:#fff8fb;
+opacity:0;transform:translateY(28px) scale(.92);
+}
+.photo-frame img{width:100%;height:auto;display:block;object-fit:cover}
+.photo-frame.animate-in{animation:photoPop 1s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes photoPop{
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(max-width:420px){
+.tree{transform:scale(.9);margin:-5px auto}
+.card{padding:22px 15px}
+.gift{font-size:33px;min-height:105px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊 Sound On</button>
+
+<!-- 1 WELCOME -->
+<section class="page active" id="page1">
+<div style="color:#e84393">✨ A Little Surprise For Someone Special ✨</div>
+<h1 class="title script" style="margin:15px">Welcome Kotha!</h1>
+<div class="tree">
+<div class="trunk"></div><div class="branch b1"></div><div class="branch b2"></div>
+<div class="branch b3"></div><div class="branch b4"></div>
+<span class="tree-heart" style="left:115px;top:65px">💗</span>
+<span class="tree-heart" style="left:55px;top:100px">💕</span>
+<span class="tree-heart" style="left:185px;top:100px">💗</span>
+<span class="tree-heart" style="left:90px;top:145px">💖</span>
+<span class="tree-heart" style="left:160px;top:145px">💞</span>
+<span class="tree-heart" style="left:125px;top:185px">❤️</span>
+<span class="flower" style="left:35px;top:70px">🌸</span>
+<span class="flower" style="left:210px;top:55px">🌷</span>
+<span class="flower" style="left:75px;top:35px">🌺</span>
+<span class="flower" style="left:175px;top:30px">🌸</span>
+</div>
+<h2 class="script" style="font-size:27px">Happy New Year 2027 🎆</h2>
+<p class="subtitle">একটা নতুন বছর, একরাশ নতুন আশা আর ছোট্ট একটা সারপ্রাইজ! 🥹</p>
+<button onclick="startSurprise()">Open Your Surprise 🎁</button>
+<div class="footer">Made with a little happiness & lots of good wishes 💗</div>
+</section>
+
+<!-- 2 PASSWORD -->
+<section class="page" id="page2">
+<div class="card">
+<div style="font-size:65px">🔐</div>
+<h1 class="script" style="font-size:30px">A Little Secret!</h1>
+<p style="margin:15px 0">কথা, তোমার জন্য ছোট্ট একটা সারপ্রাইজ অপেক্ষা করছে। 💗</p>
+<p style="color:#e84393;font-weight:600">Enter Your Password</p>
+<input type="password" id="password" placeholder="Enter Password" maxlength="20" onkeydown="if(event.key==='Enter')unlock()">
+<div class="error" id="error"></div>
+<button onclick="unlock()">Unlock My Surprise 💝</button>
+</div>
+</section>
+
+<!-- 3 NEW BEGINNING -->
+<section class="page" id="page3">
+<div class="card">
+<h1 class="script" style="font-size:35px">Hey Kotha! 🌸</h1>
+<h2 style="margin:15px">একটা নতুন শুরুর গল্প...</h2>
+<div class="letter" id="letter"></div>
+<button onclick="showCompliments()">আরও কিছু কথা আছে... 💗</button>
+</div>
+</section>
+
+<!-- 4 COMPLIMENTS -->
+<section class="page" id="page4">
+<div class="card">
+<h1 class="script" style="font-size:33px">You Are Special! 🎀</h1>
+<p style="margin:15px">তোমাকে নিয়ে কয়েকটা ছোট্ট সুন্দর কথা...</p>
+<div id="compliments"></div>
+<button onclick="goTo('page5')">পরের সারপ্রাইজ 🎁</button>
+</div>
+</section>
+
+<!-- 5 MYSTERY GIFTS -->
+<section class="page" id="page5">
+<div class="card">
+<h1 class="script" style="font-size:32px">Choose Your Gift! 🎁</h1>
+<p style="margin:12px">তিনটি উপহারের মধ্যে যেকোনো একটি বেছে নাও!</p>
+<div class="gift-grid">
+<div class="gift" onclick="openGift(0)">🎁<small>Gift 1</small></div>
+<div class="gift" onclick="openGift(1)">🎀<small>Gift 2</small></div>
+<div class="gift" onclick="openGift(2)">💝<small>Gift 3</small></div>
+</div>
+<div class="reveal-box" id="giftResult">তোমার জন্য কোন উপহার অপেক্ষা করছে? 💗</div>
+<button onclick="goTo('page6')">আরেকটি মজার সারপ্রাইজ →</button>
+</div>
+</section>
+
+<!-- 6 SCRATCH REVEAL -->
+<section class="page" id="page6">
+<div class="card">
+<h1 class="script" style="font-size:32px">Scratch & Reveal 💗</h1>
+<p style="margin:12px">নিচের কার্ডে ক্লিক করো। লুকানো কথাটি তোমার জন্য!</p>
+<div class="scratch" id="scratch" onclick="revealScratch()">
+🎀 Tap to Reveal 🎀
+<small>একটা ছোট্ট সুন্দর কথা লুকিয়ে আছে!</small>
+</div>
+<div class="reveal-box" id="scratchResult">এখনো সারপ্রাইজটি খোলা হয়নি... 🥰</div>
+<button onclick="goTo('page7')">আরও কিছু মিষ্টি কথা →</button>
+</div>
+</section>
+
+<!-- 7 RANDOM MESSAGES -->
+<section class="page" id="page7">
+<div class="card">
+<h1 class="script" style="font-size:32px">A Message For You 🦋</h1>
+<p style="margin:12px">প্রতিবার বাটনে চাপলে নতুন একটি বার্তা আসবে।</p>
+<div class="message" id="randomMessage">তোমার জন্য একটা ছোট্ট বার্তা অপেক্ষা করছে... 💗</div>
+<button onclick="newMessage()">Another Sweet Message 💌</button>
+<button onclick="goTo('page8')">ফুলের বাগানে যাই 🌷</button>
+</div>
+</section>
+
+<!-- 8 FLOWER GARDEN -->
+<section class="page" id="page8">
+<div class="card">
+<h1 class="script" style="font-size:32px">A Garden of Wishes 🌷</h1>
+<p style="margin:12px">প্রতিটি ফুলে লুকিয়ে আছে একটি শুভকামনা। ফুলে ক্লিক করো!</p>
+<div class="garden">
+<button onclick="flowerWish(0)">🌸</button>
+<button onclick="flowerWish(1)">🌷</button>
+<button onclick="flowerWish(2)">🌹</button>
+<button onclick="flowerWish(3)">🌺</button>
+<button onclick="flowerWish(4)">🌼</button>
+<button onclick="flowerWish(5)">🪷</button>
+</div>
+<div class="reveal-box" id="flowerResult">কোন ফুলটি তোমার জন্য কী বলবে? 🌸</div>
+<button onclick="goTo('page9')">একটা ইচ্ছা করি ✨</button>
+</div>
+</section>
+
+<!-- 9 MAKE A WISH -->
+<section class="page" id="page9">
+<div class="card">
+<h1 class="script" style="font-size:32px">Make a Wish! ✨</h1>
+<p style="margin:12px">নতুন বছরে তোমার সবচেয়ে সুন্দর ইচ্ছাটা লিখে রাখো।</p>
+<div class="wish-star" onclick="wishSparkle()">🌟</div>
+<textarea id="wishInput" placeholder="তোমার নতুন বছরের ইচ্ছাটা এখানে লেখো..."></textarea>
+<button onclick="saveWish()">Make My Wish ✨</button>
+<div class="reveal-box" id="wishResult">তোমার ইচ্ছার জন্য রইল অনেক শুভকামনা! 💗</div>
+<button onclick="goTo('page10')">শেষ সারপ্রাইজ 💌</button>
+</div>
+</section>
+
+<!-- 10 FINAL LETTER + 2 SEQUENTIALLY ANIMATED PHOTOS -->
+<section class="page" id="page10">
+<div class="card">
+<div style="font-size:50px">🌸💗🌷</div>
+<h1 class="script" style="font-size:34px">One Last Thing...</h1>
+<h2 style="margin:15px">Kotha, Keep Smiling! 🦋</h2>
+<div class="ending" id="finalText"></div>
+<p style="line-height:1.9">নতুন বছরটা তোমার জীবনের সবচেয়ে সুন্দর বছরগুলোর একটি হোক। অনেক অনেক ভালো থেকো! 🩷</p>
+
+<div class="final-photos">
+<div class="photo-frame" id="photoFrame1">
+<img id="photo1" src="Screenshot 2026-12-31 232533.jpg" alt="First memory for Kotha">
+</div>
+<div class="photo-frame" id="photoFrame2">
+<img id="photo2" src="Screenshot 2026-12-31 232609.jpg" alt="Second memory for Kotha">
+</div>
+</div>
+
+<button onclick="finalSurprise()">One More Smile for Me? 😊</button>
+<div id="finalSurpriseText" style="font-size:20px;color:#e84393;margin:15px;min-height:30px"></div>
+<button onclick="restart()">আবার প্রথম থেকে দেখো ↻</button>
+<div class="footer">A little wish, just for you. ❤️</div>
+</div>
+</section>
+
+<script>
+/* NAVIGATION */
+let photoSeqTimer1=null,photoSeqTimer2=null;
+function playLastPagePhotos(){
+const f1=document.getElementById('photoFrame1');
+const f2=document.getElementById('photoFrame2');
+clearTimeout(photoSeqTimer1);clearTimeout(photoSeqTimer2);
+f1.classList.remove('animate-in');
+f2.classList.remove('animate-in');
+void f1.offsetWidth;void f2.offsetWidth;
+photoSeqTimer1=setTimeout(()=>f1.classList.add('animate-in'),250);
+photoSeqTimer2=setTimeout(()=>f2.classList.add('animate-in'),1550);
+}
+function goTo(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='page10')playLastPagePhotos();
+}
+
+/* AUDIO */
+let audioCtx=null,soundEnabled=true;
+function initAudio(){
+if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==='suspended')audioCtx.resume();
+}
+function tone(freq,duration,volume=.07){
+if(!soundEnabled)return;
+initAudio();
+let osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+osc.frequency.value=freq;osc.type='sine';
+gain.gain.setValueAtTime(volume,audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+osc.connect(gain);gain.connect(audioCtx.destination);
+osc.start();osc.stop(audioCtx.currentTime+duration);
+}
+function fireworksSound(){
+if(!soundEnabled)return;
+initAudio();
+for(let i=0;i<5;i++){
+setTimeout(()=>{
+let buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*.6,audioCtx.sampleRate);
+let data=buffer.getChannelData(0);
+for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*Math.pow(1-j/data.length,2);
+let src=audioCtx.createBufferSource(),gain=audioCtx.createGain();
+let filter=audioCtx.createBiquadFilter();
+filter.type='lowpass';filter.frequency.value=1500;
+gain.gain.value=.15;src.buffer=buffer;
+src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start();
+},i*350);
+}
+}
+function toggleSound(){
+soundEnabled=!soundEnabled;
+document.getElementById('soundBtn').innerText=soundEnabled?'🔊 Sound On':'🔇 Sound Off';
+if(soundEnabled){initAudio();tone(600,.2)}
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+let particles=[],animating=false;
+function burst(x,y){
+let colors=['#ff69a6','#ffb6d5','#fff','#e84393','#ffd700'];
+for(let i=0;i<65;i++){
+let a=Math.random()*Math.PI*2,s=Math.random()*5+1;
+particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color:colors[Math.floor(Math.random()*colors.length)]});
+}
+}
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.014;
+ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;
+ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();
+});
+ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);
+if(particles.length)requestAnimationFrame(animate);
+else{animating=false;ctx.clearRect(0,0,canvas.width,canvas.height)}
+}
+function launchFireworks(){
+for(let i=0;i<12;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.7),i*300);
+if(!animating){animating=true;animate()}
+}
+function startSurprise(){
+initAudio();tone(523,.3);tone(659,.4);
+fireworksSound();launchFireworks();
+setTimeout(()=>goTo('page2'),2600);
+}
+
+/* PASSWORD */
+function unlock(){
+let pass=document.getElementById('password').value;
+let error=document.getElementById('error');
+if(pass==='01760735272'){
+tone(700,.3);error.innerText='';goTo('page3');typeLetter();
+}else{
+error.innerText='উফ! পাসওয়ার্ডটি ঠিক হয়নি। আবার চেষ্টা করো! 💗';
+tone(220,.2);
+}
+}
+
+/* LETTER */
+const letterText=`জানো কথা, 🌸
+
+জীবনে যত খারাপ মুহূর্ত এসেছে, যত মন খারাপের দিন পার করেছো, যত অপ্রত্যাশিত ঘটনা তোমাকে কষ্ট দিয়েছে, চেষ্টা করো সেগুলো পেছনে ফেলে সামনে এগিয়ে যেতে।
+
+মনে রেখো, একটা খারাপ দিন মানেই খারাপ জীবন নয়। কিছু মুহূর্ত সুন্দর হয়, কিছু মুহূর্ত আমাদের কাঁদায়, আবার কিছু মুহূর্ত আমাদের নতুন করে শক্ত হতে শেখায়।
+
+পুরোনো বছরের দুঃখগুলোকে আর বয়ে বেড়িয়ো না। যেসব কথা তোমার মন খারাপ করেছে, যেসব ঘটনা তোমার হাসিটা কেড়ে নিয়েছে, সেগুলোকে অতীতের পাতায় রেখে দাও।
+
+নতুন বছর মানে নতুন আশা, নতুন স্বপ্ন, নতুন করে নিজেকে ভালোবাসার একটা সুযোগ। ❤️
+
+আমি চাই, এই বছর তুমি মন খুলে হাসো। ছোট ছোট বিষয়েও আনন্দ খুঁজে পাও। নিজের যত্ন নাও, নিজের স্বপ্নগুলো পূরণ করো। কখনো কারও কথায় নিজেকে ছোট মনে কোরো না।
+
+তুমি নিজের মতো করেই সুন্দর। তোমার হাসি, তোমার ব্যক্তিত্ব আর তোমার ছোট ছোট পাগলামিগুলোর মধ্যেও একটা আলাদা মিষ্টতা আছে।
+
+কখনো মন খারাপ হলে নিজেকে একটু সময় দিও। সবসময় শক্ত থাকার প্রয়োজন নেই। মাঝেমধ্যে মন খারাপ হওয়াটাও স্বাভাবিক।
+
+আর একটা কথা মনে রেখো...
+
+ফুল যেমন ঝরে গিয়েও নতুন বসন্তের অপেক্ষা করে, তুমিও তেমনই পুরোনো কষ্ট ভুলে নতুন সুন্দর দিনের অপেক্ষা করো।
+
+এই বছরটা তোমার হোক, তোমার স্বপ্নগুলোর হোক, তোমার হাসির হোক! 🌷`;
+let typingTimer;
+function typeLetter(){
+let el=document.getElementById('letter');el.textContent='';
+if(typingTimer)clearInterval(typingTimer);
+let i=0;
+typingTimer=setInterval(()=>{
+if(i<letterText.length)el.textContent+=letterText.charAt(i++);
+else clearInterval(typingTimer);
+},22);
+}
+
+/* COMPLIMENTS */
+const compliments=[
+"তোমার হাসিটা সত্যিই ভীষণ সুন্দর। এমন একটা হাসি, যেটা দেখলে মন ভালো হয়ে যায়। 🥰",
+"তোমার মধ্যে একটা আলাদা মায়া আছে, যেটা হয়তো তুমি নিজেও বুঝতে পারো না। 💗",
+"তুমি সাধারণ হয়েও অসাধারণ। নিজের মতো করে থাকাটাই তোমার সবচেয়ে সুন্দর ব্যাপার। 🌸",
+"তোমার কথা বলার ধরনে একটা মিষ্টি ব্যাপার আছে।",
+"তোমার সরলতাটুকু সত্যিই অনেক সুন্দর। 🌷",
+"তুমি নিজের অজান্তেই মানুষের মুখে হাসি ফোটাতে পারো।",
+"তোমার ব্যক্তিত্বে একটা আলাদা সৌন্দর্য আছে।",
+"তোমার ছোট ছোট পাগলামিগুলোও বেশ মিষ্টি! 😂",
+"তুমি কখনো নিজেকে অন্য কারও সঙ্গে তুলনা করবে না। তুমি তোমার মতো করেই সুন্দর।",
+"তোমার জীবনে যেন সবসময় হাসি, শান্তি আর সুন্দর মুহূর্তের অভাব না হয়। 🦋"
+];
+function showCompliments(){
+goTo('page4');let box=document.getElementById('compliments');box.innerHTML='';
+compliments.forEach((item,i)=>{
+let div=document.createElement('div');div.className='compliment';
+div.style.animationDelay=(i*.2)+'s';div.textContent='💗 '+item;box.appendChild(div);
+});
+}
+
+/* GIFT BOXES */
+const gifts=[
+"তোমার জন্য এক বাক্স ভর্তি হাসি! 🎀 তোমার প্রতিটি দিন আনন্দে ভরে উঠুক।",
+"তোমার জন্য এক আকাশ শুভকামনা! 🌸 তোমার সব সুন্দর স্বপ্ন পূরণ হোক।",
+"তোমার জন্য এক ঝুড়ি ভালো লাগা! 💝 মন খারাপের দিনগুলো যেন খুব কম আসে।"
+];
+let openedGifts=[];
+function openGift(i){
+let result=document.getElementById('giftResult');
+if(openedGifts.includes(i)){result.textContent='এই উপহারটি তুমি আগেই খুলেছো! 🥰';return}
+openedGifts.push(i);tone(700,.3);
+result.textContent='🎉 '+gifts[i];
+document.querySelectorAll('.gift')[i].innerHTML='💗<small>Opened!</small>';
+}
+
+/* SCRATCH REVEAL */
+function revealScratch(){
+document.getElementById('scratch').innerHTML='💖 Surprise Unlocked!';
+document.getElementById('scratchResult').textContent=
+"তোমার জীবনে এমন অনেক সুন্দর দিন আসুক, যেদিন হাসতে হাসতে সময়ের কথা ভুলে যাবে। তুমি সবসময় ভালো থাকার যোগ্য! 🌷";
+tone(700,.3);
+}
+
+/* RANDOM MESSAGES */
+const messages=[
+"আজকের দিনটা তোমার জন্য সুন্দর হোক। আর আগামীকালটা আজকের চেয়েও সুন্দর! 🌸",
+"নিজের হাসিটাকে কখনো হারিয়ে ফেলো না। তোমার হাসি সত্যিই সুন্দর। 💗",
+"ছোট ছোট আনন্দগুলো উপভোগ করতে শেখো। জীবন অনেক সুন্দর!",
+"তুমি যতটা ভাবো, তার চেয়েও অনেক বেশি সুন্দর একজন মানুষ। 🦋",
+"আজ নিজেকে একটু বেশি ভালোবাসো। নিজের যত্ন নেওয়াটাও খুব জরুরি।",
+"নতুন বছর তোমার জন্য অনেক অপ্রত্যাশিত ভালো খবর নিয়ে আসুক। 🎀",
+"মন খারাপ হলে মনে রেখো, খারাপ সময় চিরদিন থাকে না।"
+];
+let lastMessage=-1;
+function newMessage(){
+let index;
+do{index=Math.floor(Math.random()*messages.length)}while(index===lastMessage);
+lastMessage=index;
+let el=document.getElementById('randomMessage');
+el.style.opacity=0;
+setTimeout(()=>{el.textContent=messages[index];el.style.opacity=1},250);
+tone(600,.2);
+}
+
+/* FLOWER GARDEN */
+const wishes=[
+"তোমার প্রতিটি সকাল নতুন আশায় শুরু হোক। 🌸",
+"তোমার স্বপ্নগুলো একে একে সত্যি হোক। 🌷",
+"তোমার জীবনে আনন্দের কোনো অভাব না থাকুক। 🌹",
+"তোমার মন সবসময় শান্তিতে ভরে থাকুক। 🌺",
+"তুমি প্রতিদিন নতুন কিছু সুন্দর খুঁজে পাও। 🌼",
+"তোমার হাসি যেন কখনো মলিন না হয়। 🪷"
+];
+function flowerWish(i){
+document.getElementById('flowerResult').textContent=wishes[i];
+tone(650,.2);
+}
+
+/* MAKE A WISH */
+function wishSparkle(){
+tone(800,.3);
+burst(innerWidth/2,innerHeight/3);
+if(!animating){animating=true;animate()}
+}
+function saveWish(){
+let wish=document.getElementById('wishInput').value.trim();
+let result=document.getElementById('wishResult');
+if(!wish){result.textContent='আগে তোমার সুন্দর ইচ্ছাটা লিখে নাও! 💗';return}
+result.textContent='✨ তোমার এই সুন্দর ইচ্ছাটা একদিন পূরণ হোক। নিজের ওপর বিশ্বাস রেখো, Kotha! 💗';
+wishSparkle();
+}
+
+/* FINAL LETTER */
+const finalMessage=`নতুন বছরে তোমার জীবনে এমন সব আনন্দ আসুক, যেগুলোর জন্য তোমাকে কখনো অপেক্ষা করতে না হয়।
+
+এমন হাসি আসুক, যেটা লুকাতে না হয়।
+
+আর এমন শান্তি আসুক, যেটা কাউকে বোঝাতে না হয়।
+
+পুরোনো কষ্টের ইতি হোক, নতুন হাসির শুরু হোক।
+
+Happy New Year, Kotha! 🎀`;
+function showFinal(){
+goTo('page10');
+let el=document.getElementById('finalText');el.textContent='';
+let i=0;
+let timer=setInterval(()=>{
+if(i<finalMessage.length)el.textContent+=finalMessage.charAt(i++);
+else clearInterval(timer);
+},35);
+}
+function finalSurprise(){
+document.getElementById('finalSurpriseText').textContent='তোমার হাসিটাই থাকুক এই বছরের সবচেয়ে সুন্দর দৃশ্য! 🥹💗';
+launchFireworks();fireworksSound();
+for(let i=0;i<12;i++)setTimeout(createPetal,i*100);
+}
+
+/* FALLING PETALS */
+function createPetal(){
+let p=document.createElement('div');p.className='petal';
+p.textContent=['🌸','🌷','💗','💕','✨'][Math.floor(Math.random()*5)];
+p.style.left=Math.random()*100+'vw';
+p.style.fontSize=(12+Math.random()*18)+'px';
+p.style.animationDuration=(5+Math.random()*6)+'s';
+document.body.appendChild(p);setTimeout(()=>p.remove(),12000);
+}
+setInterval(createPetal,500);
+
+/* RESTART */
+function restart(){
+document.getElementById('password').value='';
+document.getElementById('letter').textContent='';
+document.getElementById('finalSurpriseText').textContent='';
+goTo('page1');
+}
+</script>
+</body>
+</html>
